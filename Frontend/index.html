@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Make it Shorter :)</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>smi.to</h1>
+            <p>Make your links shorter and smarter</p>
+        </div>
+
+        <div class="content">
+            <!-- URL Shortener Form -->
+            <div class="url-form">
+                <h2 style="margin-bottom: 20px; color: #333;">Shorten Your URL</h2>
+                <div class="form-group">
+                    <label for="originalUrl">Enter your long URL:</label>
+                    <input 
+                        type="url" 
+                        id="originalUrl" 
+                        class="url-input" 
+                        placeholder="https://example.com/very/long/url" 
+                        required
+                    >
+                </div>
+                <button type="button" class="btn" onclick="shortenUrl()">
+                    Shorten URL
+                </button>
+                
+                <div class="loading" id="shortenLoading">
+                    Generating short URL...
+                </div>
+                
+                <div class="error" id="shortenError"></div>
+                
+                <div class="result" id="shortenResult">
+                    <h3 style="margin-bottom: 15px; color: #333;">Your shortened URL:</h3>
+                    <div class="short-url">
+                        <input type="text" id="shortUrlDisplay" readonly>
+                        <button class="copy-btn" onclick="copyToClipboard()">Copy</button>
+                        <button class="redirect-btn" onclick="redirectToOriginalUrl()">Redirect</button>
+
+                    </div>
+                    <div class="error" id="redirectError"></div>
+                    <div style="font-size: 14px; color: #6c757d;">
+                        Created: <span id="createdAt"></span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- URL Stats Section -->
+            <div class="stats-section">
+                <h2 style="margin-bottom: 20px; color: #333;">Check URL Statistics</h2>
+                <div class="stats-form">
+                    <input 
+                        type="text" 
+                        id="shortCode" 
+                        class="stats-input" 
+                        placeholder="Enter short code (e.g., abc123)"
+                    >
+                    <button class="stats-btn" onclick="getUrlStats()">Get Stats</button>
+                </div>
+                
+                <div class="loading" id="statsLoading">
+                    Loading statistics...
+                </div>
+                
+                <div class="error" id="statsError"></div>
+                
+                <div class="stats-result" id="statsResult">
+                    <h3 style="margin-bottom: 15px; color: #333;">URL Statistics</h3>
+                    <div class="stat-item">
+                        <span class="stat-label">Original URL:</span>
+                        <span class="stat-value" id="statOriginalUrl"></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Short URL:</span>
+                        <span class="stat-value" id="statShortUrl"></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Total Visits:</span>
+                        <span class="stat-value" id="statTotalVisits"></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Created:</span>
+                        <span class="stat-value" id="statCreatedAt"></span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">Last Visited:</span>
+                        <span class="stat-value" id="statLastVisited"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="success" id="successMessage"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
